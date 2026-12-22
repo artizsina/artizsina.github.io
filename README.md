@@ -1,0 +1,6 @@
+# Sudoku Brain Exercise website
+
+Support and privacy pages for the Sudoku Brain Exercise iPhone app, served by GitHub Pages at https://artizsina.github.io.
+
+- `index.html`: support page
+- `privacy.html`: privacy policy
