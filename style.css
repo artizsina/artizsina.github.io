@@ -6,17 +6,32 @@
   --muted: #75654f;
   --accent: #8a5a2b;
   --line: #dccdb2;
+  --accent-soft: #ecd9b8;
 }
+/* Without JavaScript, follow the system setting. theme.js sets data-theme. */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme]) {
     --bg: #111318;
     --panel: #1b1e26;
     --text: #e5e7eb;
     --muted: #9ca3af;
     --accent: #7c9cff;
     --line: #2f3442;
+    --accent-soft: #26324f;
   }
 }
+:root[data-theme='beige'] { color-scheme: light; }
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #111318;
+  --panel: #1b1e26;
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --accent: #7c9cff;
+  --line: #2f3442;
+  --accent-soft: #26324f;
+}
+[hidden] { display: none !important; }
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
@@ -45,4 +60,25 @@ a { color: var(--accent); overflow-wrap: anywhere; }
   margin: 12px 0;
 }
 .card p { margin: 0; }
+.colors { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+.colors > div:first-child { flex: 1 1 260px; }
+.theme-switch {
+  display: flex;
+  padding: 4px;
+  gap: 4px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg);
+}
+.theme-switch button {
+  min-width: 76px;
+  min-height: 44px;
+  border: none;
+  border-radius: 999px;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+}
+.theme-switch button[aria-pressed='true'] { background: var(--accent-soft); color: var(--text); font-weight: 600; }
 footer { padding: 24px 0 40px; color: var(--muted); font-size: 0.9rem; }

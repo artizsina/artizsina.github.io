@@ -7,7 +7,8 @@
   <meta name="description" content="Help for the Sudoku Brain Exercise iPhone app.">
   <link rel="icon" type="image/png" href="icons/favicon-32.png">
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
+  <script src="theme.js"></script>
 </head>
 <body>
   <main>
@@ -35,9 +36,15 @@
       <h3>I closed the app in the middle of a puzzle. Is it gone?</h3>
       <p>No. Your last game is saved on your iPhone. Open the app and tap "Resume current game". Deleting the app erases it.</p>
     </div>
-    <div class="card">
-      <h3>How do I change the colors?</h3>
-      <p>Choose Dark or Beige at the bottom of the menu.</p>
+    <div class="card colors">
+      <div>
+        <h3>How do I change the colors?</h3>
+        <p>In the app, choose Dark or Beige at the bottom of the menu. The switch here changes this website.</p>
+      </div>
+      <div class="theme-switch" role="group" aria-label="Website colors" hidden>
+        <button type="button" data-theme-choice="dark">Dark</button>
+        <button type="button" data-theme-choice="beige">Beige</button>
+      </div>
     </div>
     <div class="card">
       <h3>When do ads show?</h3>
